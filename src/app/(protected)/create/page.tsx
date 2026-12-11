@@ -60,8 +60,7 @@ const CreateProjectPage = () => {
             Link Your GitHub Repository
           </h1>
           <p className="text-muted-foreground text-sm">
-            Enter the URL of your GitHub repository to link it to OSS
-            Contribution Lab
+            Enter the URL of your GitHub repository to link it to Developers Lab
           </p>
         </div>
         <div className="h-4"></div>
@@ -82,12 +81,12 @@ const CreateProjectPage = () => {
             <div className="h-2"></div>
             <Input
               {...register("apiKey", { required: true })}
-              placeholder="Gemini API key (or OpenAI key)"
+              placeholder="Gemini API key"
               type="password"
               required
             />
             <p className="mt-1 text-xs text-muted-foreground">
-              Repository search uses Gemini embeddings. If you use an OpenAI key for answers, configure GEMINI_API_KEY on the server.
+              Add a Gemini API key for Ask LLM answers. Repository search uses Gemini embeddings unless a Qwen embeddings endpoint is configured.
             </p>
             <div className="h-4"></div>
             <Button type="submit" disabled={createProject.isPending}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   CheckCircle2,
   ChevronDown,
@@ -150,7 +150,7 @@ export default function RepoStructurePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-8">
+    <div className="w-full min-w-0 space-y-6 pb-8">
       <section className="border-border from-card via-card to-muted/60 rounded-2xl border bg-linear-to-br p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-3xl">
@@ -377,7 +377,10 @@ function EmptyState() {
     <Card className="bg-muted/20 border-dashed">
       <CardContent className="flex min-h-52 flex-col items-center justify-center p-8 text-center">
         <span className="bg-background ring-border mb-4 flex size-12 items-center justify-center rounded-2xl shadow-sm ring-1">
-          <FolderTree className="size-6 text-slate-900" aria-hidden="true" />
+          <FolderTree
+            className="size-6 text-black dark:text-white"
+            aria-hidden="true"
+          />
         </span>
         <h2 className="font-medium">Your digest will appear here</h2>
         <p className="text-muted-foreground mt-1 max-w-md text-sm leading-6">
@@ -517,7 +520,9 @@ function DigestResult({ digest }: { digest: RepositoryDigest }) {
               </div>
               <div className="repo-structure-scroll h-[38rem] overflow-auto bg-black text-white">
                 <pre className="p-4 font-mono text-xs leading-6 break-words whitespace-pre-wrap sm:text-[13px]">
-                  <code>{selectedFile?.content ?? ""}</code>
+                  <code>
+                    {selectedFile ? highlightCode(selectedFile.content) : ""}
+                  </code>
                 </pre>
               </div>
             </div>
@@ -526,6 +531,49 @@ function DigestResult({ digest }: { digest: RepositoryDigest }) {
       </section>
     </section>
   );
+}
+
+const sharedKeywords = new Set(
+  "abstract alignas any as assert asserts auto await bigint bool boolean break case catch char class const constexpr continue debugger declare default def delete del do double elif else enum except export explicit extends extern false finally float for friend from function get global goto if implements import in infer inline instance instanceof int interface is keyof lambda let long module namespace never new nonlocal not nullptr null number object of operator or package pass private protected public raise readonly register require return short signed sizeof static string struct super switch symbol template this throw true try type typeof undefined union unique unsigned using var virtual void volatile wchar_t while with yield",
+);
+
+function highlightCode(content: string) {
+  const commentPattern = String.raw`\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*`;
+  const stringPattern = String.raw`(?:'''[\s\S]*?'''|"""[\s\S]*?"""|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\x60(?:\\.|[^\x60\\])*\x60)`;
+  const tokenPattern = new RegExp(
+    `(${commentPattern})|(${stringPattern})|(\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|(\\b[A-Za-z_$][\\w$]*\\b)|([+\\-*\\/%=<>!&|^~?:]+)`,
+    "g",
+  );
+  const pieces: ReactNode[] = [];
+  let previousIndex = 0;
+  let match: RegExpExecArray | null;
+  let index = 0;
+
+  while ((match = tokenPattern.exec(content)) !== null) {
+    if (match.index > previousIndex) {
+      pieces.push(content.slice(previousIndex, match.index));
+    }
+    const token = match[0];
+    const className = match[1]
+      ? "text-slate-500 italic"
+      : match[2]
+        ? "text-emerald-400"
+        : match[3]
+          ? "text-orange-300"
+          : match[4]
+            ? sharedKeywords.has(token)
+              ? "text-violet-300"
+              : "text-sky-300"
+            : "text-pink-300";
+    pieces.push(
+      <span className={className} key={`${match.index}-${index++}`}>
+        {token}
+      </span>,
+    );
+    previousIndex = tokenPattern.lastIndex;
+  }
+  if (previousIndex < content.length) pieces.push(content.slice(previousIndex));
+  return pieces;
 }
 
 function downloadDigestMarkdown(digest: RepositoryDigest) {

@@ -122,36 +122,12 @@ async function generateSummary(input: {
   const kindLabel = input.kind === "issue" ? "issue" : "pull request";
   const prompt = `Summarize this GitHub ${kindLabel} in exactly three concise bullet points. Cover the goal, the important details or changes, and any stated outcome or open concern. Use only the supplied information; do not guess. Use plain language without emojis or decorative symbols.\n\nTitle: ${input.title}\nURL: ${input.url}\nDescription:\n${input.body}`;
 
-  if (input.apiKey.startsWith("sk-")) {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${input.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "gpt-4.1-mini",
-        messages: [{ role: "user", content: prompt }],
-        max_completion_tokens: 350,
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok)
-      throw new Error(
-        payload.error?.message ?? "The OpenAI summary request failed.",
-      );
-    const summary = payload.choices?.[0]?.message?.content;
-    if (typeof summary !== "string" || !summary.trim())
-      throw new Error("The AI returned an empty summary.");
-    return summary.trim();
-  }
-
   const model = new GoogleGenerativeAI(input.apiKey).getGenerativeModel({
     model: "gemini-3.5-flash-lite",
   });
   const result = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 350 },
+    generationConfig: { maxOutputTokens: 500 },
   });
   const summary = result.response.text();
   if (!summary.trim()) throw new Error("The AI returned an empty summary.");

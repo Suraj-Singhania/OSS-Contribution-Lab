@@ -1,6 +1,6 @@
-# OSS Contribution Lab
+# Developers Lab
 
-OSS Contribution Lab is a web app for understanding and working with public GitHub repositories. Link a repository to a project, review recent activity, ask questions grounded in repository files, and create a downloadable Markdown digest for use with other AI tools.
+Developers Lab is a web app for understanding and working with public GitHub repositories. Link a repository to a project, review recent activity, ask questions grounded in repository files, and create a downloadable Markdown digest for use with other AI tools.
 
 The application uses the GitHub API to read repository information. It does not clone repositories, run repository code, or expose server credentials to the browser.
 

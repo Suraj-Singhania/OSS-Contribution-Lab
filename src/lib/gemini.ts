@@ -1,12 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
-const model = genAI.getGenerativeModel({
-  model: "gemini-1.5-flash",
-});
 
 export const aiSummariseCommit = async (diff: string): Promise<string> => {
-  const response = await model.generateContent([
-    `You are an expert programmer, and you are trying to summarize a git diff.
+  const prompt = `You are an expert programmer, and you are trying to summarize a git diff.
 
 Reminders about the git diff format:
 
@@ -21,27 +16,24 @@ A line starting with + means it was added.
 A line starting with - means it was deleted.
 Lines without either prefix are context lines and are included only to help understand the changes.
 
-Example summary comments:
-* Raised the amount of returned recordings from 10 to 100 [packages/server/recordings_api.ts]
-* Fixed a typo in the GitHub Action name [.github/workflows/gpt-commit-summarizer.yml]
-* Moved the Octokit initialization to a separate file [src/octokit.ts], [src/index.ts]
-* Added an API for completions [packages/utils/apis/openai.ts]
-* Lowered numeric tolerance for test files
-
 Guidelines:
 - Summarize the actual changes introduced by the diff.
 - Use concise, action-oriented comments.
 - Include file paths in square brackets when relevant.
 - Use one comment per distinct change.
-- If a change affects multiple files, include their paths when appropriate.
-- If more than two files are relevant to a comment, you may omit the file paths.
-- Do not describe unchanged context lines.
-- Do not copy the examples into your summary.
-- Do not invent changes that are not present in the diff.
+- Do not describe unchanged context lines or invent changes.
 - Return only the summary comments, without introductory text or markdown code fences.
 
-Please summarize the following git diff:\n ${diff}`,
-  ]);
+Please summarize the following git diff:\n${diff}`;
+
+  const geminiApiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!geminiApiKey) {
+    throw new Error("Configure GEMINI_API_KEY to summarize commits.");
+  }
+  const model = new GoogleGenerativeAI(geminiApiKey).getGenerativeModel({
+    model: "gemini-3.5-flash-lite",
+  });
+  const response = await model.generateContent(prompt);
 
   return response.response.text();
 };

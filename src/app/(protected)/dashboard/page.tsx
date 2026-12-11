@@ -140,9 +140,7 @@ const DashboardPage = () => {
         credentials: "same-origin",
         headers: {
           "Content-Type": "application/json",
-          ...(sessionToken
-            ? { Authorization: `Bearer ${sessionToken}` }
-            : {}),
+          ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
         },
         body: JSON.stringify({ projectId, kind, number }),
       });
@@ -170,11 +168,11 @@ const DashboardPage = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* {Github Link} */}
-        <div className="bg-primary w-fit rounded-md px-2 py-2">
+        <div className="bg-primary w-fit rounded-md px-2 py-2 dark:bg-black">
           <div className="flex items-center">
             <CodeXml className="size-5 text-white" />
             <div className="ml-2">
-              <p className="text-sm font-medium text-white">
+              <p className="text-sm font-medium dark:bg-black dark:text-white">
                 {project?.name ?? "This"} project is linked to:{" "}
                 {githubUrl ? (
                   <Link
@@ -406,7 +404,7 @@ function ActivityLink({
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="min-w-0 flex-1"
+        className="min-w-0 flex-1 rounded-md dark:bg-black dark:text-white"
       >
         <span className="line-clamp-2 text-sm font-medium">{title}</span>
         <span className="text-muted-foreground mt-1 block text-xs">

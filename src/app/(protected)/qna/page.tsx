@@ -10,6 +10,7 @@ import {
 import {
   Bot,
   ChevronDown,
+  ChevronUp,
   CircleHelp,
   LoaderCircle,
   Sparkles,
@@ -24,7 +25,6 @@ import { Textarea } from "@/components/ui/textarea";
 import useProject from "@/hooks/use-project";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -50,6 +50,7 @@ const QAPage = () => {
   const [savedQuestions, setSavedQuestions] = useState<SavedQuestion[]>([]);
   const [answerResult, setAnswerResult] = useState<AnswerResult | null>(null);
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
+  const [relatedCodeOpen, setRelatedCodeOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [answerSaved, setAnswerSaved] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -162,6 +163,7 @@ const QAPage = () => {
     setError("");
     setDialogOpen(false);
     setAnswerResult(null);
+    setRelatedCodeOpen(false);
     setAnswerSaved(false);
     setSaveError("");
     setSelectedPaths([]);
@@ -228,6 +230,7 @@ const QAPage = () => {
         answer: payload.answer,
         sources: payload.sources,
       });
+      setRelatedCodeOpen(false);
       setSelectedSourceIndex(0);
       setAnswerSaved(false);
       setSaveError("");
@@ -383,6 +386,7 @@ const QAPage = () => {
             <Button
               type="submit"
               disabled={!project || !question.trim() || loading}
+              className="dark:bg-white dark:text-black dark:hover:bg-white/90"
             >
               {loading ? (
                 <LoaderCircle className="animate-spin" aria-hidden="true" />
@@ -625,7 +629,7 @@ const QAPage = () => {
       </section>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="flex h-[92vh] w-[96vw] flex-col gap-3 overflow-hidden p-5 sm:rounded-xl md:w-[90vw] md:max-w-4xl xl:max-w-7xl">
+        <DialogContent className="flex h-dvh max-h-dvh w-screen max-w-none flex-col gap-3 overflow-hidden rounded-none p-4 sm:max-w-none sm:rounded-none">
           <DialogTitle className="sr-only">
             Answer and repository sources
           </DialogTitle>
@@ -653,53 +657,82 @@ const QAPage = () => {
                   {saveError}
                 </p>
               )}
-              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-4">
-                <div className="min-h-0 overflow-y-auto rounded-lg border border-slate-200 px-5 py-4">
-                  <p className="text-muted-foreground mb-3 text-sm">
-                    {answerResult.question}
-                  </p>
+              <div className="flex min-h-0 flex-1 flex-col gap-3">
+                <div
+                  className={`flex min-h-0 flex-col overflow-y-auto rounded-lg border border-slate-200 px-5 py-4 ${relatedCodeOpen ? "flex-[2]" : "flex-1"}`}
+                >
+                  <div className="mb-3 flex shrink-0 items-start justify-between gap-3">
+                    <p className="text-muted-foreground pt-1 text-sm">
+                      {answerResult.question}
+                    </p>
+                  </div>
                   <AnswerMarkdown content={answerResult.answer} />
                 </div>
-                <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-slate-200">
-                  <div
-                    className="repo-structure-scroll flex shrink-0 gap-1 overflow-x-auto bg-slate-100 p-1.5"
-                    role="tablist"
-                    aria-label="Relevant repository files"
-                  >
-                    {answerResult.sources.map((source, index) => (
-                      <button
-                        key={`${source.path}-${index}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={selectedSourceIndex === index}
-                        onClick={() => setSelectedSourceIndex(index)}
-                        title={source.path}
-                        className={`max-w-64 shrink-0 truncate rounded-md px-3 py-2 text-sm font-medium transition-colors ${selectedSourceIndex === index ? "bg-primary text-primary-foreground" : "text-slate-600 hover:bg-white"}`}
-                      >
-                        {source.path}
-                      </button>
-                    ))}
+                <div
+                  className={`flex min-h-0 flex-col overflow-hidden rounded-lg border border-slate-200 ${relatedCodeOpen ? "flex-[3]" : "shrink-0"}`}
+                >
+                  <div className="flex shrink-0 items-center gap-2 bg-slate-100 p-1.5">
+                    <div
+                      className="repo-structure-scroll flex min-w-0 flex-1 gap-1 overflow-x-auto"
+                      role="tablist"
+                      aria-label="Relevant repository files"
+                    >
+                      {answerResult.sources.length > 0 ? (
+                        answerResult.sources.map((source, index) => (
+                          <button
+                            key={`${source.path}-${index}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={selectedSourceIndex === index}
+                            onClick={() => setSelectedSourceIndex(index)}
+                            title={source.path}
+                            className={`max-w-64 shrink-0 truncate rounded-md px-3 py-2 text-sm font-medium transition-colors ${selectedSourceIndex === index ? "bg-primary text-primary-foreground" : "text-slate-600 hover:bg-white"}`}
+                          >
+                            {source.path}
+                          </button>
+                        ))
+                      ) : (
+                        <span className="px-3 py-2 text-sm text-slate-500">
+                          No related files
+                        </span>
+                      )}
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="shrink-0"
+                      disabled={answerResult.sources.length === 0}
+                      onClick={() => setRelatedCodeOpen((open) => !open)}
+                    >
+                      {relatedCodeOpen ? (
+                        <>
+                          <ChevronUp aria-hidden="true" /> Collapse
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown aria-hidden="true" /> View code
+                        </>
+                      )}
+                    </Button>
                   </div>
-                  <div className="min-h-0 flex-1 overflow-auto bg-[#263746] text-slate-100">
-                    {answerResult.sources[selectedSourceIndex] ? (
-                      <pre className="p-5 font-mono text-sm leading-7 whitespace-pre-wrap">
-                        <code>
-                          {answerResult.sources[selectedSourceIndex].content}
-                        </code>
-                      </pre>
-                    ) : (
-                      <p className="p-5 text-sm text-slate-300">
-                        No source file was matched for this answer.
-                      </p>
-                    )}
-                  </div>
+                  {relatedCodeOpen && (
+                    <div className="min-h-0 flex-1 overflow-auto bg-[#263746] text-slate-100">
+                      {answerResult.sources[selectedSourceIndex] ? (
+                        <pre className="p-5 font-mono text-sm leading-7 whitespace-pre-wrap">
+                          <code>
+                            {answerResult.sources[selectedSourceIndex].content}
+                          </code>
+                        </pre>
+                      ) : (
+                        <p className="p-5 text-sm text-slate-300">
+                          No source file was matched for this answer.
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
-              <DialogClose asChild>
-                <Button type="button" className="w-full shrink-0">
-                  Close
-                </Button>
-              </DialogClose>
             </>
           )}
         </DialogContent>

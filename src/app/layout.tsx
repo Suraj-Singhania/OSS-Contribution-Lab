@@ -8,7 +8,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "OSS Contribution Lab | Understand GitHub Repos",
+  title: { absolute: "Developers Lab" },
   description:
     "Explore public GitHub repos, ask questions grounded in code, export a digest for local LLMs, and track issues, pull requests, and commits.",
   keywords: [
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "pull request tracking",
   ],
   openGraph: {
-    title: "Your codebase, an open book. | OSS Contribution Lab",
+    title: "Your codebase, an open book. | Developers Lab",
     description:
       "Understand a public GitHub codebase, ask questions with repository context, and follow issues, pull requests, and commits in one workspace.",
   },
-  icons: [{ rel: "icon", url: "/logo.png" }],
+  icons: [{ rel: "icon", url: "/developers-lab-favicon.png" }],
 };
 
 const geist = Geist({

@@ -1,8 +1,11 @@
 import React from "react";
+import { type Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./dashboard/app-sidebar";
 import { ProfileArea } from "./profile-area";
+export const metadata: Metadata = { title: "Developers Lab" };
+
 type Props = {
   children: React.ReactNode;
 };
@@ -13,7 +16,7 @@ const SidebarLayout = async ({ children }: Props) => {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <main className="m-2 w-full">
+      <main className="m-2 min-w-0 w-0 flex-1">
         <div className="border-sidebar-border bg-sidebar flex items-center gap-2 rounded-md border p-2 px-4 shadow">
           {/* <SearchBar /> */}
           <ProfileArea />

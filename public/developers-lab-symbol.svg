@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Developers Lab — Symbol</title>
+  <desc id="desc">A text-free, symmetric developer laboratory emblem with a flask, code brackets, and a gradient D mark.</desc>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#0057FF"/>
+    </linearGradient>
+    <linearGradient id="bracket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#0066FF"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#0057FF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="56" fill="#08090D"/>
+  <!-- D-shaped outer mark, centered and balanced -->
+  <path d="M142 126 H264 C346 126 390 184 390 256 S346 386 264 386 H142 L194 316
+           C212 291 221 268 221 246 C221 224 212 201 194 178 Z"
+        fill="none" stroke="url(#mark)" stroke-width="34" stroke-linejoin="round"/>
+  <!-- Mirrored code brackets -->
+  <path d="M118 208 L72 256 L118 304" fill="none" stroke="url(#bracket)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M394 208 L440 256 L394 304" fill="none" stroke="url(#bracket)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flask -->
+  <path d="M232 186 V229 L179 318 Q171 332 188 332 H324 Q341 332 333 318 L280 229 V186"
+        fill="none" stroke="url(#glass)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 186 H292" stroke="url(#glass)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M194 298 L182 319 Q178 326 190 326 H322 Q334 326 330 319 L318 298
+           C297 308 278 309 256 299 C234 289 215 289 194 298 Z" fill="url(#liquid)"/>
+  <!-- Symmetric bubbles -->
+  <circle cx="256" cy="270" r="9" fill="url(#mark)"/>
+  <circle cx="238" cy="290" r="5" fill="#60A5FA"/>
+  <circle cx="274" cy="290" r="5" fill="#60A5FA"/>
+  <circle cx="244" cy="96" r="11" fill="url(#bracket)"/>
+  <circle cx="268" cy="76" r="15" fill="url(#mark)"/>
+</svg>

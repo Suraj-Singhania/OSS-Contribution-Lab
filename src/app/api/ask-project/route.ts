@@ -222,7 +222,7 @@ export async function POST(request: Request) {
     if (errorMessage.includes("API_KEY_INVALID")) {
       const message =
         requestStage === "answer"
-          ? "Google rejected the Gemini API key used for answer generation. Check GEMINI_API_KEY in .env; if it is not set, check the Gemini key saved for this project. You can also use a valid OpenAI API key saved for the project."
+          ? "Google rejected the Gemini API key used for answer generation. Check GEMINI_API_KEY in .env or the Gemini key saved for this project."
           : "Google rejected the Gemini embeddings key. Configure a valid GEMINI_API_KEY on the server, or set QWEN_EMBEDDING_BASE_URL to use your local Qwen embeddings endpoint.";
       return NextResponse.json(
         {
@@ -486,39 +486,12 @@ ${input.repositoryContext}
 ${input.question}
 </question>`;
 
-  if (input.apiKey.startsWith("sk-")) {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${input.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "gpt-4.1-mini",
-        messages: [{ role: "user", content: prompt }],
-        max_completion_tokens: 1_500,
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok) {
-      throw new Error(
-        payload.error?.message ??
-          "The OpenAI request failed. Check this project's API key.",
-      );
-    }
-    const answer = payload.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || !answer.trim()) {
-      throw new Error("The AI returned an empty answer.");
-    }
-    return answer.trim();
-  }
-
   const model = new GoogleGenerativeAI(input.apiKey).getGenerativeModel({
     model: "gemini-3.5-flash-lite",
   });
   const result = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 1_500 },
+    generationConfig: { maxOutputTokens: 10_000 },
   });
   const answer = result.response.text();
   if (!answer.trim()) throw new Error("The AI returned an empty answer.");

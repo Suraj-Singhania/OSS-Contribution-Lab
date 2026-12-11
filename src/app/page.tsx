@@ -1,22 +1,19 @@
 import Image from "next/image";
+import { HomeDigestDemo } from "@/components/home-digest-demo";
 import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
-  BookOpen,
-  Bot,
   Check,
-  Code2,
   Download,
   Eye,
-  GitBranch,
   GitPullRequest,
   Layers3,
   MessageSquareText,
   Shield,
   Workflow,
 } from "lucide-react";
-import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 const painPoints = [
   [
@@ -125,12 +122,12 @@ const faqs = [
   ],
   [
     "Can I use a private repository?",
-    "No. OSS Contribution Lab currently supports public GitHub repositories only.",
+    "No. Developers Lab currently supports public GitHub repositories only.",
   ],
   ["Which LLM powers Ask LLM?", "Ask LLM is powered by gemini-3.5-flash-lite."],
   [
     "How much does it cost?",
-    "OSS Contribution Lab is currently available on the free tier.",
+    "Developers Lab is currently available on the free tier.",
   ],
   [
     "Can I use a local LLM?",
@@ -154,13 +151,13 @@ function CTA({ dark = false }: { dark?: boolean }) {
   return (
     <>
       <Show when="signed-out">
-        <SignInButton mode="modal">
+        <SignUpButton mode="modal">
           <button
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${dark ? "bg-white text-[#171717] hover:bg-[#e8e8e8]" : "bg-[#20221d] text-white hover:bg-[#383a34]"}`}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold transition ${dark ? "bg-white text-[#171717] hover:bg-[#e8e8e8]" : "bg-[#20221d] text-white hover:bg-[#383a34]"}`}
           >
             Create your first project <ArrowRight className="size-4" />
           </button>
-        </SignInButton>
+        </SignUpButton>
       </Show>
       <Show when="signed-in">
         <Link
@@ -177,21 +174,21 @@ function CTA({ dark = false }: { dark?: boolean }) {
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#171815]">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-3 py-3 sm:px-5 lg:px-12">
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label="OSS Contribution Lab home"
+          aria-label="Developers Lab home"
         >
           <Image
-            src="/logo.png"
+            src="/developers-lab-workspace.png"
             alt=""
             width={40}
             height={40}
-            className="size-9 object-contain"
+            className="size-10 scale-110 object-contain"
           />
-          <span className="text-sm font-semibold tracking-tight sm:scale-y-150 sm:text-lg">
-            OSS Contribution Lab
+          <span className="text-lg font-semibold tracking-tight sm:scale-x-110 sm:scale-y-150">
+            Developers Lab
           </span>
         </Link>
         <nav
@@ -208,14 +205,14 @@ export default function Home() {
             Audiences
           </a>
           <a href="#faq" className="text-base hover:text-[#171815]">
-            FAQ
+            FAQs
           </a>
         </nav>
         <div className="flex items-center gap-3">
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="hidden rounded-full px-4 py-2 text-sm font-medium hover:bg-black/5 sm:inline-flex">
-                Sign in
+              <button className="rounded-full border border-[#deded8] px-4 py-2 text-sm font-semibold transition hover:bg-[#f6f6f3] sm:text-base">
+                Log In
               </button>
             </SignInButton>
             <CTA />
@@ -223,7 +220,7 @@ export default function Home() {
           <Show when="signed-in">
             <Link
               href="/repo-str"
-              className="rounded-full bg-[#20221d] px-4 py-2.5 text-sm font-medium text-white"
+              className="rounded-full bg-[#20221d] px-4 py-2.5 text-base font-medium text-white"
             >
               Open workspace
             </Link>
@@ -232,14 +229,10 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-24 lg:px-12">
+      <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 sm:px-8 sm:pt-21 sm:pb-22 lg:px-12">
         <div className="pointer-events-none absolute -top-8 right-0 -z-0 size-[32rem] rounded-full bg-[#f1f1ee] blur-3xl" />
-        <div className="relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <div className="relative grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#deded8] bg-white px-3.5 py-2 text-xs font-medium text-[#55574f]">
-              <span className="size-2 rounded-full bg-[#292b25]" />A clearer way
-              into open source
-            </div>
             <h1 className="max-w-2xl text-5xl leading-[1.04] font-semibold tracking-[-0.055em] sm:text-6xl lg:text-[4.35rem]">
               Your codebase,{" "}
               <span className="font-serif font-normal text-[#666861] italic">
@@ -261,115 +254,25 @@ export default function Home() {
                 See how it works <ArrowDown className="size-4" />
               </a>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#777970]">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5" /> Public GitHub repositories
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5" /> Context you can inspect
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5" /> Markdown export for local LLMs
-              </span>
-            </div>
           </div>
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-4 rounded-[2rem] bg-[#efefec] blur-xl" />
-            <div className="relative overflow-hidden rounded-2xl border border-[#deded8] bg-white shadow-[0_24px_80px_-36px_rgba(0,0,0,0.24)]">
-              <div className="flex items-center justify-between border-b border-[#eeeee9] px-5 py-4">
-                <div className="flex items-center gap-2 text-sm font-semibold">
-                  <div className="flex size-7 items-center justify-center rounded-lg bg-[#20221d] text-white">
-                    <BookOpen className="size-5" />
-                  </div>
-                  Repository digest
-                </div>
-                <span className="rounded-full bg-[#f1f1ee] px-2.5 py-1 text-[10px] font-semibold text-[#55574f]">
-                  PUBLIC REPO
-                </span>
-              </div>
-              <div className="border-b border-[#eee] bg-[#fafaf8] px-5 py-4">
-                <div className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#8b8d83]">
-                  GITHUB REPOSITORY
-                </div>
-                <div className="flex items-center gap-2 rounded-lg border border-[#e3e3de] bg-white px-3 py-2.5 text-xs text-[#4e4e4a]">
-                  <GitBranch className="size-3.5 shrink-0" />
-                  <span className="truncate">
-                    github.com / example / project
-                  </span>
-                </div>
-              </div>
-              <div className="grid grid-cols-[0.82fr_1.18fr]">
-                <div className="border-r border-[#eee] p-4">
-                  <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold text-[#67695f]">
-                    <Workflow className="size-3.5" /> Project files
-                  </div>
-                  <div className="space-y-2 text-[11px] text-[#686a62]">
-                    <div className="rounded-md bg-[#f2f2ef] px-2 py-1.5 font-medium text-[#363630]">
-                      ▾ src
-                    </div>
-                    <div className="pl-4">▾ app</div>
-                    <div className="pl-7">◇ page.tsx</div>
-                    <div className="pl-7">◇ layout.tsx</div>
-                    <div className="pl-4">▸ components</div>
-                    <div>◇ README.md</div>
-                  </div>
-                </div>
-                <div className="min-w-0 p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold text-[#67695f]">
-                      <Code2 className="size-3.5" /> src/app/page.tsx
-                    </div>
-                    <span className="text-[10px] text-[#a0a197]">
-                      TypeScript
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-[#1c1d1a] p-3.5 font-mono text-[10px] leading-[1.9] text-[#e3e3df] sm:text-[11px]">
-                    <div>
-                      <span className="text-[#d8c9a3]">export default</span>{" "}
-                      function Home() &#123;
-                    </div>
-                    <div className="pl-3">
-                      const context ={" "}
-                      <span className="text-[#b7c9a3]">"repository"</span>;
-                    </div>
-                    <div className="pl-3">return (</div>
-                    <div className="pl-6 text-[#c5d5ba]">
-                      &lt;Project context=&#123;context&#125; /&gt;
-                    </div>
-                    <div className="pl-3">);</div>
-                    <div>&#125;</div>
-                  </div>
-                  <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#e8e8e4] bg-[#fafaf8] p-2.5 text-[10px] text-[#676767]">
-                    <Bot className="size-3.5 shrink-0" />
-                    <span>Where does this page get its data?</span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 border-t border-[#eee] bg-[#fafaf8] px-5 py-3 text-[10px] text-[#777]">
-                <GitPullRequest className="size-3.5" /> Issues, pull requests,
-                and commits in one workspace
-              </div>
-            </div>
-            <p className="mt-3 text-center text-xs text-[#777970]">
-              Illustrative product view
-            </p>
-          </div>
+          <HomeDigestDemo />
         </div>
       </section>
 
       <section className="border-y border-[#e8e8e3] bg-[#fafaf8] px-5 py-7 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#777970] uppercase">
-            Start with a public GitHub repository
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#777970] uppercase">
+            <Check className="size-3.5 shrink-0" aria-hidden="true" />
+            Public GitHub repositories
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#565850]">
-            <span className="inline-flex items-center gap-2">
-              <GitBranch className="size-4" /> Works with any public GitHub repo
-            </span>
-            <span className="text-xs text-[#8b8d83]">
-              Free tier · up to 100 MB
-            </span>
-          </div>
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#777970] uppercase">
+            <Check className="size-3.5 shrink-0" aria-hidden="true" />
+            Context you can inspect
+          </p>
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#777970] uppercase">
+            <Check className="size-3.5 shrink-0" aria-hidden="true" />
+            Markdown export for local LLMs
+          </p>
         </div>
       </section>
 
@@ -382,8 +285,8 @@ export default function Home() {
             The hard part is knowing where to begin.
           </h2>
           <p className="mt-4 text-base leading-7 text-[#696b62]">
-            A repository can be open to everyone and still be hard to enter. OSS
-            Contribution Lab brings structure, repo-grounded questions, and
+            A repository can be open to everyone and still be hard to enter.
+            Developers Lab brings structure, repo-grounded questions, and
             project activity into one workspace.
           </p>
         </div>
@@ -752,13 +655,13 @@ export default function Home() {
             className="flex items-center gap-2 font-medium text-[#42443d]"
           >
             <Image
-              src="/logo.png"
+              src="/developers-lab-workspace.png"
               alt=""
               width={24}
               height={24}
-              className="size-6 object-contain"
+              className="size-6 scale-110 object-contain"
             />{" "}
-            OSS Contribution Lab
+            Developers Lab
           </Link>
           <span>More context for the code you care about.</span>
         </div>
