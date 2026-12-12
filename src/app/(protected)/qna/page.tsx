@@ -608,7 +608,7 @@ const QAPage = () => {
                       aria-hidden="true"
                     />
                   </summary>
-                  <div className="border-t px-4 py-4 text-sm leading-6 text-black">
+                  <div className="border-t px-4 py-4 text-sm leading-6 text-black dark:text-white">
                     <AnswerMarkdown content={savedQuestion.answer} />
                   </div>
                 </details>
